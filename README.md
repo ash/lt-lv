@@ -45,3 +45,7 @@ the code, rebuild it with `docs/make-pdf` (needs Google Chrome).
 ## Tests
 
     for t in t/*.rakutest; do raku $t; done
+
+## License
+
+[Artistic License 2.0](LICENSE)
