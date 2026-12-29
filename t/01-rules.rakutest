@@ -1,0 +1,29 @@
+use lib $?FILE.IO.parent(2).add('lib').Str;
+use Test;
+use Lingua::LtLv;
+
+# Sound rules on their own, no dictionary
+for <
+    žiema     ziema      žemė      zeme      gerti     dzert
+    ranka     roka       penki     pieci     ąžuolas   ozols
+    brolis    brālis     stovėti   stāvēt    duoti     dot
+    puodas    pods       rytas     rīts      langas    logs
+    rankoje   rokā       ranką     roku      brolio    brāļa
+    briedžiai brieži     briedžių  briežu    darbininkas darbinieks
+    laimingas laimīgs    keliauti  ceļot     auginti   audzināt
+    lauke     laukā      gimimas   dzimšana  rašymas   rasīšana
+    nunešti   nonest     kaimas    kaims     keliavimas ceļošana
+    išlipo    izlipa     žinia     ziņa      maudytis  maudīties
+> -> $lt, $lv {
+    is by-rules($lt), $lv, "$lt -> $lv";
+}
+
+# Borrowed words keep their vowels
+for <
+    variantas variants   regionas  reģions   energija  enerģija
+    informacija informācija  demokratija demokrātija kalendoriuje kalendārā
+> -> $lt, $lv {
+    is by-rules($lt), $lv, "borrowed: $lt -> $lv";
+}
+
+done-testing;

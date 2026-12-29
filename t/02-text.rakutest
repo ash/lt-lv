@@ -1,0 +1,53 @@
+use lib $?FILE.IO.parent(2).add('lib').Str;
+use Test;
+use Lingua::LtLv;
+
+sub converts($lt, $lv, $why = $lt) { is lt-to-lv($lt), $lv, $why }
+
+converts 'Mano brolis gyvena prie ežero.', 'Mans brālis dzīvo pie ezera.';
+converts 'Žmonės kalbėjo apie karalių, bet niekas nežinojo, kur jis yra.',
+         'Cilvēki runāja par karali, bet nekas nezināja, kur viņš ir.';
+
+# false friends
+converts 'ir', 'un';
+converts 'yra', 'ir';
+converts 'labai', 'ļoti';
+converts 'Ar tu su mumis?', 'Vai tu ar mums?';
+
+# inflected dictionary words, including changes of gender
+converts 'knygoje', 'grāmatā';
+converts 'žmogaus', 'cilvēka';
+converts 'namo stogas', 'mājup jumts', 'namo is read as "homewards"';
+converts 'miestuose', 'pilsētās';
+converts 'pinigų', 'naudas';
+converts 'gražiausia', 'visskaistākā';
+converts 'didesnis', 'lielāks';
+
+# verbs: negation, prefixes, reflexives, future, habitual past
+converts 'nekalbėjo', 'nerunāja';
+converts 'nebegyvena', 'vairs nedzīvo';
+converts 'padarė', 'padarīja';
+converts 'nupirko', 'nopirka';
+converts 'mokosi', 'mācās';
+converts 'neišgėrė', 'neizdzēra';
+converts 'dirbsime', 'strādāsim';
+converts 'rašydavo', 'mēdza rakstīt';
+converts 'myli', 'mīl';
+converts 'pamatė', 'ieraudzīja', 'not paredzēja (foresaw)';
+converts 'parašė', 'uzrakstīja', 'not parakstīja (signed)';
+
+# context
+converts 'turi dirbti', 'vajag strādāt';
+converts 'turi brolį', 'tur brāli';
+converts 'su Estija (276 km). Latvija', 'ar Igauniju (276 km). Latvija';
+
+# text handling
+converts 'vis dėlto', 'tomēr', 'phrase';
+converts 'ŽMOGUS', 'CILVĒKS';
+converts 'NATO ir XIX a.', 'NATO un XIX gs.';
+converts 'Jis matė Eglę.  Eglė (12) – ne.', 'Viņš redzēja Egli.  Egle (12) – nē.', 'names, spacing';
+converts '', '', 'empty text';
+
+ok dictionary-size() > 10_000, 'word lists load';
+
+done-testing;

@@ -1,0 +1,66 @@
+#!/usr/bin/env raku
+use lib $?FILE.IO.parent(2).add('lib').Str;
+use Lingua::LtLv;
+
+#| Convert Lithuanian text to something a Latvian reader can follow
+sub MAIN(
+    *@text,                      #= text to convert; standard input if omitted
+    Str  :f(:$file),             #= read the text from a file
+    Bool :i(:$interlinear),      #= print the original above the result
+    Bool :e(:$explain),          #= list each word and how it was converted
+) {
+    my $in = $file ?? $file.IO.slurp !! @text ?? @text.join(' ') !! $*IN.slurp;
+    if $explain {
+        my @w = analyse($in).grep(*<how> ne 'gap');
+        printf "%-20s %-20s %s\n", .<lt>, .<lv>, .<how> for @w;
+        my $known = +@w.grep(*<how> eq 'dictionary');
+        say "\n{+@w} words: $known from the dictionary, ",
+            +@w.grep(*<how> eq 'rules'), ' by sound rules, ',
+            +@w.grep(*<how> eq 'name'), ' names';
+    }
+    elsif $interlinear {
+        for $in.lines -> $line {
+            interlinear($line);
+        }
+    }
+    else {
+        say lt-to-lv($in).trim-trailing;
+    }
+}
+
+# Pad each word so that the two versions line up, wrapping at 78 columns
+sub interlinear(Str $line) {
+    my ($top, $bottom) = '', '';
+    my sub flush-pair {
+        return unless $top.trim;
+        say $top.trim-trailing;
+        say $bottom.trim-trailing, "\n";
+        ($top, $bottom) = '', '';
+    }
+    # Punctuation sticks to the word it touches; numbers and dashes that stand
+    # alone get a column of their own.
+    my @cells;
+    my $open = '';
+    for analyse($line) -> %t {
+        if %t<how> eq 'gap' {
+            my @part = %t<lt>.split(/\s+/);
+            my $left = @part.shift;
+            if @cells { @cells[*-1][$_] ~= $left for 0, 1 }
+            else      { $open = $left }
+            next unless @part;
+            $open = @part.pop;
+            @cells.push: [$_, $_] for @part.grep(*.chars);
+        }
+        else {
+            @cells.push: [$open ~ %t<lt>, $open ~ %t<lv>];
+            $open = '';
+        }
+    }
+    for @cells -> $c {
+        my $w = max($c[0].chars, $c[1].chars) + 2;
+        flush-pair if $top.chars + $w > 78;
+        $top    ~= $c[0] ~ ' ' x ($w - $c[0].chars);
+        $bottom ~= $c[1] ~ ' ' x ($w - $c[1].chars);
+    }
+    flush-pair;
+}

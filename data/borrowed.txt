@@ -1,0 +1,130 @@
+# Beginnings of international words. The sound rules would mangle these
+# (variantas -> varots), so they only get a new spelling and ending.
+# "x = y" gives the Latvian stem when it differs by more than spelling.
+region
+sinonim
+kalendor = kalendār
+klimat
+zon
+variant
+parlament
+termin
+produkt
+sezon
+moment
+dokument
+centr
+unitarin = unitār
+administracin = administratīv
+oficial = oficiāl
+kontinent
+kontrol
+komand
+koncert
+kongres
+konkurs
+konstituc
+kompiuter = dator
+kompanij = kompānij
+komisij
+opera
+operac
+organiz
+original = oriģināl
+ofis
+model
+modern
+milijon = miljon
+milijard = miljard
+metod
+metal = metāl
+material = materiāl
+sistem = sistēm
+simbol
+social = sociāl
+sovietin = padomj
+sport
+stadion
+standart
+instit
+interes
+internet
+industr
+demokrat = demokrāt
+respublik
+ekonomik
+ekonomin = ekonomisk
+politik
+politin = politisk
+kritik
+klasik
+muziej = muzej
+religij = reliģij
+romėn = romieš
+roman = romān
+poet
+poez
+teor
+teatr = teātr
+televiz
+temperat
+tradic
+turist = tūrist
+projekt
+procent
+proces
+profes
+program
+protest
+prezident
+period
+person
+planet = planēt
+pozicij
+privat = privāt
+rekord
+reform
+redak
+restoran = restorān
+sekund
+serij = sērij
+agent
+argument
+aktor = aktier
+akadem = akadēm
+alkohol
+antik = antīk
+armij
+autor
+banan = banān
+bank
+bibliotek = bibliotēk
+biolog
+botan
+diplom
+direktor
+ideo
+imperij = impērij
+imperator
+kalorij
+kultur
+lingv
+literat
+kompozitor
+norm
+objekt
+popul
+problem = problēm
+radij
+sekret
+signal = signāl
+struktur
+tekst
+teritorij
+unij = ūnij
+vitamin = vitamīn
+basein
+baton
+ton
+advent
+integr

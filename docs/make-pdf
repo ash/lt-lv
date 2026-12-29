@@ -1,0 +1,10 @@
+#!/bin/sh
+# Rebuild docs/rules.pdf (needs Google Chrome)
+set -e
+cd "$(dirname "$0")"
+raku make-rules.raku
+profile=$(mktemp -d)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+    --user-data-dir="$profile" --no-first-run --no-pdf-header-footer \
+    --print-to-pdf="$PWD/rules.pdf" "file://$PWD/rules.html" 2>/dev/null
+rm -rf "$profile" rules.html
